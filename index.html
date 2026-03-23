@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecosnap Admin Dashboard</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    .nav-link.active { background-color: #374151; }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-400 to-blue-500">
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-96">
+      <div class="text-center mb-6">
+        <i class="fas fa-recycle text-4xl text-green-500 mb-2"></i>
+        <h1 class="text-2xl font-bold text-gray-800">Ecosnap Admin</h1>
+        <p class="text-gray-600">Officer Dashboard</p>
+      </div>
+      <form id="loginForm">
+        <div class="mb-4">
+          <label for="loginEmail" class="block text-gray-700 text-sm font-bold mb-2">
+            <i class="fas fa-envelope mr-2"></i>Email
+          </label>
+          <input type="email" id="loginEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-500" placeholder="officer@wasteguard.com" required>
+        </div>
+        <div class="mb-6">
+          <label for="loginPassword" class="block text-gray-700 text-sm font-bold mb-2">
+            <i class="fas fa-lock mr-2"></i>Password
+          </label>
+          <input type="password" id="loginPassword" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-500" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition duration-300">
+          <i class="fas fa-sign-in-alt mr-2"></i>Login
+        </button>
+      </form>
+      <div class="mt-4 text-center">
+        <button onclick="switchToDriverMode()" class="text-blue-500 hover:text-blue-700 text-sm">
+          <i class="fas fa-truck mr-1"></i>Switch to Driver Mode
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Layout -->
+  <div id="mainDashboard" class="hidden flex h-screen">
+    <!-- Sidebar -->
+    <div class="bg-gray-900 text-white w-64 p-4 flex flex-col">
+      <div class="mb-8 flex items-center">
+        <i class="fas fa-recycle text-2xl text-green-400 mr-3"></i>
+        <div>
+          <h2 class="text-xl font-bold">Ecosnap</h2>
+          <p class="text-gray-400 text-sm">Admin Panel</p>
+        </div>
+      </div>
+
+      <nav class="flex-1">
+        <ul class="space-y-2">
+          <li><a href="#" onclick="loadPage('components/dashboard.html', this)" class="nav-link flex items-center p-3 rounded hover:bg-gray-700 transition"><i class="fas fa-tachometer-alt mr-3"></i>Dashboard</a></li>
+          <li><a href="#" onclick="loadPage('components/trucks.html', this)" class="nav-link flex items-center p-3 rounded hover:bg-gray-700 transition"><i class="fas fa-truck mr-3"></i>Trucks</a></li>
+          <li><a href="#" onclick="loadPage('components/reports.html', this)" class="nav-link flex items-center p-3 rounded hover:bg-gray-700 transition"><i class="fas fa-clipboard-list mr-3"></i>Reports</a></li>
+          <li><a href="#" onclick="loadPage('components/pickup.html', this)" class="nav-link flex items-center p-3 rounded hover:bg-gray-700 transition"><i class="fas fa-route mr-3"></i>Pickups</a></li>
+          <li><a href="#" onclick="loadPage('components/community.html', this)" class="nav-link flex items-center p-3 rounded hover:bg-gray-700 transition"><i class="fas fa-users mr-3"></i>Events</a></li>
+          <li><a href="#" onclick="loadPage('components/training.html', this)" class="nav-link flex items-center p-3 rounded hover:bg-gray-700 transition"><i class="fas fa-graduation-cap mr-3"></i>Learn</a></li>
+          <li><a href="#" onclick="loadPage('components/feedback.html', this)" class="nav-link flex items-center p-3 rounded hover:bg-gray-700 transition"><i class="fas fa-comment-dots mr-3"></i>Feedback</a></li>
+          <li><a href="#" onclick="loadPage('components/analytics.html', this)" class="nav-link flex items-center p-3 rounded hover:bg-gray-700 transition"><i class="fas fa-chart-bar mr-3"></i>Analytics</a></li>
+        </ul>
+      </nav>
+
+      <div class="pt-4 border-t border-gray-700">
+        <button onclick="loadProfile()" class="flex items-center p-3 text-blue-400 hover:bg-gray-700 rounded w-full text-left transition">
+          <i class="fas fa-user-circle mr-3"></i>Profile
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 overflow-y-auto p-6 bg-gray-100">
+      <iframe id="contentFrame" src="dashboard.html" class="w-full h-[90vh] rounded-lg bg-white"></iframe>
+    </div>
+  </div>
+
+  <!-- Driver Screen -->
+  <div id="driverScreen" class="hidden">
+    <iframe src="components/driver.html" class="w-full h-screen border-0"></iframe>
+  </div>
+
+  <script>
+    // Login form handler
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("mainDashboard").classList.remove("hidden");
+      loadPage('components/dashboard.html', document.querySelector('.nav-link')); // default dashboard
+    });
+
+    function logout() {
+      document.getElementById("mainDashboard").classList.add("hidden");
+      document.getElementById("driverScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    function switchToDriverMode() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("mainDashboard").classList.add("hidden");
+      document.getElementById("driverScreen").classList.remove("hidden");
+    }
+
+    function switchToAdminMode() {
+      document.getElementById("driverScreen").classList.add("hidden");
+      document.getElementById("mainDashboard").classList.remove("hidden");
+    }
+
+    // Load page into iframe
+    function loadPage(page, linkEl) {
+      document.getElementById("contentFrame").src = page;
+
+      // highlight active menu item
+      document.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
+      if (linkEl) linkEl.classList.add("active");
+    }
+
+    // Profile button handler
+    function loadProfile() {
+      loadPage('components/profile.html');
+    }
+  </script>
+</body>
+</html>

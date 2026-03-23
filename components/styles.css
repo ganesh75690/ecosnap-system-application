@@ -1,0 +1,189 @@
+/* ==========================
+   Global Styles
+   ========================== */
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  background-color: #f3f4f6; /* Tailwind gray-100 */
+  color: #111827; /* Tailwind gray-900 */
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+}
+
+button {
+  transition: background-color 0.2s, transform 0.1s;
+}
+button:active {
+  transform: scale(0.97);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #9ca3af; /* Tailwind gray-400 */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280; /* Tailwind gray-500 */
+}
+
+/* ==========================
+   Sidebar
+   ========================== */
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s;
+  color: #d1d5db; /* Tailwind gray-300 */
+}
+.nav-link:hover {
+  background-color: #4b5563; /* Tailwind gray-600 */
+  color: #ffffff;
+}
+.nav-link.active {
+  background-color: #374151; /* Tailwind gray-800 */
+  color: #ffffff;
+}
+
+/* ==========================
+   Modals
+   ========================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================
+   Dashboard Cards
+   ========================== */
+.card {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ==========================
+   Reports Table
+   ========================== */
+.reports-table th {
+  background: #f9fafb; /* Tailwind gray-50 */
+  font-weight: 600;
+  text-align: left;
+}
+.reports-table td,
+.reports-table th {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb; /* Tailwind gray-200 */
+}
+.reports-table tr:hover {
+  background: #f3f4f6; /* Tailwind gray-100 */
+}
+
+/* ==========================
+   Pickup Table
+   ========================== */
+.pickup-table th {
+  background: #f9fafb;
+  font-weight: 600;
+  text-align: left;
+}
+.pickup-table td,
+.pickup-table th {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+.pickup-table .status {
+  font-weight: 500;
+}
+.pickup-table tr:hover {
+  background: #f9fafb;
+}
+
+/* ==========================
+   Trucks Section
+   ========================== */
+.truck-card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+.truck-card:hover {
+  transform: translateY(-3px);
+}
+
+/* ==========================
+   Feedback Section
+   ========================== */
+.feedback-list {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+}
+.feedback-item {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem 0;
+}
+.feedback-item:last-child {
+  border-bottom: none;
+}
+
+/* ==========================
+   Analytics Section
+   ========================== */
+.chart-container {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ==========================
+   Training Section
+   ========================== */
+.training-card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  transition: background 0.2s;
+}
+.training-card:hover {
+  background: #f9fafb;
+}
+
+/* ==========================
+   Community Events
+   ========================== */
+.event-card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  transition: transform 0.2s;
+}
+.event-card:hover {
+  transform: translateY(-3px);
+}

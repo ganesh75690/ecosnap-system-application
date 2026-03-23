@@ -1,0 +1,151 @@
+<h2 class="text-2xl font-bold mb-1">Analytics</h2>
+<p class="text-gray-600 mb-6">Data insights and performance metrics</p>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Your custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+<!-- ===== Top Stats Cards ===== -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+  <!-- Reports -->
+  <div class="bg-white p-6 rounded-xl shadow flex items-center gap-4">
+    <div class="bg-green-100 text-green-600 p-3 rounded-lg">
+      <i class="fas fa-clipboard-list text-xl"></i>
+    </div>
+    <div>
+      <p class="text-gray-500 text-sm">Reports This Week</p>
+      <h3 class="text-2xl font-bold">128</h3>
+    </div>
+  </div>
+
+  <!-- Active Trucks -->
+  <div class="bg-white p-6 rounded-xl shadow flex items-center gap-4">
+    <div class="bg-blue-100 text-blue-600 p-3 rounded-lg">
+      <i class="fas fa-truck text-xl"></i>
+    </div>
+    <div>
+      <p class="text-gray-500 text-sm">Active Trucks this week</p>
+      <h3 class="text-2xl font-bold">60</h3>
+    </div>
+  </div>
+
+  <!-- Routes Covered -->
+  <div class="bg-white p-6 rounded-xl shadow flex items-center gap-4">
+    <div class="bg-yellow-100 text-yellow-600 p-3 rounded-lg">
+      <i class="fas fa-route text-xl"></i>
+    </div>
+    <div>
+      <p class="text-gray-500 text-sm">Routes Covered</p>
+      <h3 class="text-2xl font-bold">12</h3>
+    </div>
+  </div>
+
+  <!-- Community Events -->
+  <div class="bg-white p-6 rounded-xl shadow flex items-center gap-4">
+    <div class="bg-purple-100 text-purple-600 p-3 rounded-lg">
+      <i class="fas fa-users text-xl"></i>
+    </div>
+    <div>
+      <p class="text-gray-500 text-sm">Community Events</p>
+      <h3 class="text-2xl font-bold">3</h3>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Data Tables instead of charts ===== -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- Waste Collected/Day -->
+  <div class="bg-white rounded-xl shadow p-6">
+    <h3 class="font-bold mb-4">Waste Collected per Day</h3>
+    <table class="w-full border-collapse">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-2 border">Day</th>
+          <th class="p-2 border">Tons Collected</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="p-2 border">Monday</td><td class="p-2 border">12</td></tr>
+        <tr><td class="p-2 border">Tuesday</td><td class="p-2 border">18</td></tr>
+        <tr><td class="p-2 border">Wednesday</td><td class="p-2 border">15</td></tr>
+        <tr><td class="p-2 border">Thursday</td><td class="p-2 border">20</td></tr>
+        <tr><td class="p-2 border">Friday</td><td class="p-2 border">10</td></tr>
+        <tr><td class="p-2 border">Saturday</td><td class="p-2 border">22</td></tr>
+        <tr><td class="p-2 border">Sunday</td><td class="p-2 border">8</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Waste Type Breakdown -->
+  <div class="bg-white rounded-xl shadow p-6">
+    <h3 class="font-bold mb-4">Waste Type Breakdown</h3>
+    <table class="w-full border-collapse">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-2 border">Type</th>
+          <th class="p-2 border">Tons</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="p-2 border">Plastic</td><td class="p-2 border">35</td></tr>
+        <tr><td class="p-2 border">Organic</td><td class="p-2 border">50</td></tr>
+        <tr><td class="p-2 border">Metal</td><td class="p-2 border">15</td></tr>
+        <tr><td class="p-2 border">Electronics</td><td class="p-2 border">8</td></tr>
+        <tr><td class="p-2 border">Other</td><td class="p-2 border">20</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+  <!-- Pickup Requests Trend -->
+  <div class="bg-white rounded-xl shadow p-6">
+    <h3 class="font-bold mb-4">Pickup Requests Trend</h3>
+    <table class="w-full border-collapse">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-2 border">Week</th>
+          <th class="p-2 border">Requests</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="p-2 border">Week 1</td><td class="p-2 border">45</td></tr>
+        <tr><td class="p-2 border">Week 2</td><td class="p-2 border">52</td></tr>
+        <tr><td class="p-2 border">Week 3</td><td class="p-2 border">61</td></tr>
+        <tr><td class="p-2 border">Week 4</td><td class="p-2 border">39</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Events Participation -->
+  <div class="bg-white rounded-xl shadow p-6">
+    <h3 class="font-bold mb-4">Events Participation</h3>
+    <table class="w-full border-collapse">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-2 border">Event</th>
+          <th class="p-2 border">Participants</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="p-2 border">Beach Cleanup</td><td class="p-2 border">40</td></tr>
+        <tr><td class="p-2 border">Tree Plantation</td><td class="p-2 border">25</td></tr>
+        <tr><td class="p-2 border">E-Waste Drive</td><td class="p-2 border">30</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== Export Buttons ===== -->
+<div class="mt-6 flex gap-4">
+  <button class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm">
+    <i class="fas fa-file-pdf mr-2"></i>Export PDF
+  </button>
+  <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm">
+    <i class="fas fa-file-excel mr-2"></i>Export Excel
+  </button>
+</div>

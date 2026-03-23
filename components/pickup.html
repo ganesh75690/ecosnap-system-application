@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pickup Management - WasteGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <div class="p-6">
+    <h2 class="text-2xl font-bold mb-1">Pickup Management</h2>
+    <p class="text-gray-600 mb-6">Manage and monitor waste collection pickups here.</p>
+
+    <div class="bg-white rounded-xl shadow p-6">
+      <div class="overflow-x-auto">
+        <table class="table-auto w-full text-sm border-collapse">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="px-4 py-2 text-left font-semibold border-b">ID</th>
+              <th class="px-4 py-2 text-left font-semibold border-b">Location</th>
+              <th class="px-4 py-2 text-left font-semibold border-b">Date</th>
+              <th class="px-4 py-2 text-left font-semibold border-b">Status</th>
+              <th class="px-4 py-2 text-left font-semibold border-b">Actions</th>
+              <th class="px-4 py-2 text-left font-semibold border-b">Photo</th>
+            </tr>
+          </thead>
+
+          <tbody id="pickupTableBody">
+          <!-- Row 1 -->
+<tr class="border-b" data-id="1" data-photo="images/waste1.jpeg">
+  <td class="px-4 py-2 cell-id">1</td>
+  <td class="px-4 py-2 cell-location">Sector 12</td>
+  <td class="px-4 py-2 cell-date">2025-09-10</td>
+  <td class="px-4 py-2 status text-green-600 font-medium">Scheduled</td>
+  <td class="px-4 py-2 actions">
+    <div class="flex gap-2">
+      <button class="btn-approve bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs">Approve</button>
+    </div>
+  </td>
+  <td class="px-4 py-2">
+    <button class="btn-preview text-blue-500 hover:underline">Preview</button>
+  </td>
+</tr>
+
+
+
+            <!-- Row 2 -->
+            <tr class="border-b" data-id="2" data-photo="images/waste2.jpg">
+              <td class="px-4 py-2 cell-id">2</td>
+              <td class="px-4 py-2 cell-location">Sector 18</td>
+              <td class="px-4 py-2 cell-date">2025-09-12</td>
+              <td class="px-4 py-2 status text-yellow-600 font-medium">Pending</td>
+              <td class="px-4 py-2 actions">
+                <div class="flex gap-2">
+                  <button class="btn-approve bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs">Approve</button>
+                 
+                </div>
+              </td>
+              <td class="px-4 py-2">
+                <button class="btn-preview text-blue-500 hover:underline">Preview</button>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr class="border-b" data-id="3" data-photo="images/waste3.jpg">
+              <td class="px-4 py-2 cell-id">3</td>
+              <td class="px-4 py-2 cell-location">Sector 21</td>
+              <td class="px-4 py-2 cell-date">2025-09-15</td>
+              <td class="px-4 py-2 status text-red-600 font-medium">Missed</td>
+              <td class="px-4 py-2 actions">
+                <div class="flex gap-2">
+                  <button class="btn-approve bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs">Approve</button>
+                 
+                </div>
+              </td>
+              <td class="px-4 py-2">
+                <button class="btn-preview text-blue-500 hover:underline">Preview</button>
+              </td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr data-id="4" data-photo="images/waste4.jpg">
+              <td class="px-4 py-2 cell-id">4</td>
+              <td class="px-4 py-2 cell-location">Sector 5</td>
+              <td class="px-4 py-2 cell-date">2025-09-16</td>
+              <td class="px-4 py-2 status text-red-600 font-medium">Missed</td>
+              <td class="px-4 py-2 actions">
+                <div class="flex gap-2">
+                  <button class="btn-approve bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs">Approve</button>
+                
+                </div>
+              </td>
+              <td class="px-4 py-2">
+                <button class="btn-preview text-blue-500 hover:underline">Preview</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+ <!-- ✅ Fit-to-Image Modal -->
+<div id="photoModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="relative">
+    <button id="closeModal" class="absolute top-1 right-1 text-white text-2xl z-50 hover:text-gray-300">&times;</button>
+    <img id="modalImage" src="" alt="Waste Photo" class="max-h-[80vh] max-w-[90vw] object-contain rounded-md shadow-lg">
+  </div>
+</div>
+<script>
+// Example trucks list
+const TRUCKS = [
+  { id: "WG-001", driver: "John Smith" },
+  { id: "WG-002", driver: "Maria Garcia" },
+  { id: "WG-004", driver: "Lisa Brown" },
+  { id: "WG-006", driver: "Jennifer Lee" }
+];
+
+const tbody = document.getElementById("pickupTableBody");
+
+// Modal references
+const modal = document.getElementById("photoModal");
+const modalImg = document.getElementById("modalImage");
+const closeModal = document.getElementById("closeModal");
+
+// Delegate all clicks
+tbody.addEventListener("click", (e) => {
+  const target = e.target;
+
+  if (target.classList.contains("btn-approve")) {
+    onApprove(target);
+  } else if (target.classList.contains("btn-reject")) {
+    onReject(target);
+  } else if (target.classList.contains("btn-assign")) {
+    showAssignUI(target);
+  } else if (target.classList.contains("btn-confirm-assign")) {
+    confirmAssign(target);
+  } else if (target.classList.contains("btn-cancel-assign")) {
+    restoreAssignButton(target);
+  } else if (target.classList.contains("btn-done")) {
+    onDone(target);
+  } else if (target.classList.contains("btn-preview")) {
+    const row = target.closest("tr");
+    const photoUrl = row.dataset.photo || "";
+    if (photoUrl) {
+      modalImg.src = photoUrl;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+  }
+});
+
+// Close modal
+closeModal.addEventListener("click", () => {
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+});
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+});
+
+function onApprove(btn) {
+  const row = btn.closest("tr");
+  setStatus(row, "Approved", "text-green-600");
+  setActions(row, `
+    <button class="btn-assign bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs">Assign Truck</button>
+  `);
+}
+
+function onReject(btn) {
+  const row = btn.closest("tr");
+  setStatus(row, "Rejected", "text-red-600");
+  setActions(row, ""); 
+  row.dataset.truck = ""; 
+}
+
+function showAssignUI(btn) {
+  const row = btn.closest("tr");
+  const actions = row.querySelector(".actions");
+  actions.innerHTML = `
+    <div class="flex items-center gap-2">
+      <select class="truck-select border rounded px-2 py-1 text-xs">
+        <option value="">Select Truck</option>
+        ${TRUCKS.map(t => `<option value="${t.id}">${t.id} — ${t.driver}</option>`).join("")}
+      </select>
+      <button class="btn-confirm-assign bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs">Assign</button>
+      <button class="btn-cancel-assign text-gray-600 underline text-xs">Cancel</button>
+    </div>
+  `;
+}
+
+function confirmAssign(btn) {
+  const row = btn.closest("tr");
+  const select = row.querySelector(".truck-select");
+  const truckId = (select && select.value) || "";
+
+  if (!truckId) {
+    alert("Please select a truck to assign.");
+    return;
+  }
+
+  row.dataset.truck = truckId;
+  const truckObj = TRUCKS.find(t => t.id === truckId);
+  const truckLabel = truckObj ? `${truckObj.id} — ${truckObj.driver}` : truckId;
+
+  setStatus(row, `Assigned (${truckObj ? truckObj.id : truckId})`, "text-blue-600");
+  setActions(row, `
+    <button class="btn-done bg-gray-700 hover:bg-gray-800 text-white px-3 py-1 rounded text-xs">Done</button>
+  `);
+
+  row.dataset.truckLabel = truckLabel;
+}
+
+function restoreAssignButton(btn) {
+  const row = btn.closest("tr");
+  setActions(row, `
+    <button class="btn-assign bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs">Assign Truck</button>
+  `);
+}
+
+function onDone(btn) {
+  const row = btn.closest("tr");
+  const id = row.querySelector(".cell-id")?.textContent?.trim() || "";
+  const loc = row.querySelector(".cell-location")?.textContent?.trim() || "";
+  const date = row.querySelector(".cell-date")?.textContent?.trim() || "";
+  const truck = row.dataset.truckLabel || row.dataset.truck || "N/A";
+
+  alert(
+    `Assignment Complete ✅\n\n` +
+    `Pickup ID: ${id}\n` +
+    `Location: ${loc}\n` +
+    `Date: ${date}\n` +
+    `Assigned Truck: ${truck}`
+  );
+}
+
+function setStatus(row, text, colorClass) {
+  const cell = row.querySelector(".status");
+  cell.textContent = text;
+  cell.className = `px-4 py-2 status font-medium ${colorClass}`;
+}
+
+function setActions(row, html) {
+  const cell = row.querySelector(".actions");
+  cell.innerHTML = html;
+}
+</script>
+
+</body>
+</html>

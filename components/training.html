@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Resources</title>
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Alpine.js -->
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <style>[x-cloak]{display:none!important}</style>
+</head>
+<body class="bg-gray-100 p-6">
+
+  <h2 class="text-2xl font-bold mb-1">Training Resources</h2>
+  <p class="text-gray-600 mb-6">Upload and manage training videos & articles</p>
+
+  <div x-data="trainingResources()" class="bg-white rounded-2xl shadow-md p-6">
+
+    <!-- Tabs -->
+    <div class="flex border-b mb-6">
+      <button 
+        class="px-4 py-2 font-medium text-sm"
+        :class="tab==='video'?'border-b-2 border-green-500 text-green-600':'text-gray-500'"
+        @click="tab='video'">🎥 Videos</button>
+      <button 
+        class="ml-6 px-4 py-2 font-medium text-sm"
+        :class="tab==='article'?'border-b-2 border-blue-500 text-blue-600':'text-gray-500'"
+        @click="tab='article'">📄 Articles</button>
+    </div>
+
+    <!-- ================== Videos ================== -->
+    <div x-show="tab==='video'" x-cloak>
+      <!-- Upload Form -->
+      <form @submit.prevent="addVideo" class="space-y-4 mb-6 bg-gray-50 p-4 rounded-lg border">
+        <div>
+          <label class="block font-semibold">Video File</label>
+          <input type="file" accept="video/*" @change="videoFile=$event.target.files[0]" class="w-full border rounded-lg p-2 bg-white">
+        </div>
+        <div>
+          <label class="block font-semibold">Description</label>
+          <textarea x-model="videoDesc" class="w-full border rounded-lg p-2" placeholder="Enter description"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold">Duration</label>
+          <input type="text" x-model="videoDuration" class="w-full border rounded-lg p-2" placeholder="e.g. 10:30">
+        </div>
+        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">
+          <i class="fas fa-upload mr-2"></i>Upload Video
+        </button>
+      </form>
+
+      <!-- Video Table -->
+      <div class="overflow-x-auto">
+        <h3 class="text-xl font-bold mb-4">Video Library</h3>
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="p-3 font-semibold border">ID</th>
+              <th class="p-3 font-semibold border">File</th>
+              <th class="p-3 font-semibold border">Description</th>
+              <th class="p-3 font-semibold border">Duration</th>
+              <th class="p-3 font-semibold border">Date</th>
+              <th class="p-3 font-semibold border text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template x-for="(video,index) in videos" :key="index">
+              <tr class="hover:bg-gray-50">
+                <td class="p-3 border" x-text="index+1"></td>
+                <td class="p-3 border" x-text="video.fileName"></td>
+                <td class="p-3 border" x-text="video.desc"></td>
+                <td class="p-3 border" x-text="video.duration"></td>
+                <td class="p-3 border" x-text="video.date"></td>
+                <td class="p-3 border text-center">
+                  <button @click="openEdit('video',index)" class="bg-yellow-500 text-white px-3 py-1 rounded text-xs mr-2">Edit</button>
+                  <button @click="deleteVideo(index)" class="bg-red-500 text-white px-3 py-1 rounded text-xs">Delete</button>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================== Articles ================== -->
+    <div x-show="tab==='article'" x-cloak>
+      <!-- Upload Form -->
+      <form @submit.prevent="addArticle" class="space-y-4 mb-6 bg-gray-50 p-4 rounded-lg border">
+        <div>
+          <label class="block font-semibold">Article File</label>
+          <input type="file" accept=".pdf,.doc,.docx,.txt" @change="articleFile=$event.target.files[0]" class="w-full border rounded-lg p-2 bg-white">
+        </div>
+        <div>
+          <label class="block font-semibold">Description</label>
+          <textarea x-model="articleDesc" class="w-full border rounded-lg p-2" placeholder="Enter description"></textarea>
+        </div>
+        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+          <i class="fas fa-upload mr-2"></i>Upload Article
+        </button>
+      </form>
+
+      <!-- Article Table -->
+      <div class="overflow-x-auto">
+        <h3 class="text-xl font-bold mb-4">Articles Library</h3>
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="p-3 font-semibold border">ID</th>
+              <th class="p-3 font-semibold border">File</th>
+              <th class="p-3 font-semibold border">Description</th>
+              <th class="p-3 font-semibold border">Date</th>
+              <th class="p-3 font-semibold border text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template x-for="(article,index) in articles" :key="index">
+              <tr class="hover:bg-gray-50">
+                <td class="p-3 border" x-text="index+1"></td>
+                <td class="p-3 border" x-text="article.fileName"></td>
+                <td class="p-3 border" x-text="article.desc"></td>
+                <td class="p-3 border" x-text="article.date"></td>
+                <td class="p-3 border text-center">
+                  <button @click="openEdit('article',index)" class="bg-yellow-500 text-white px-3 py-1 rounded text-xs mr-2">Edit</button>
+                  <button @click="deleteArticle(index)" class="bg-red-500 text-white px-3 py-1 rounded text-xs">Delete</button>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ✅ Success Prompt -->
+    <div x-show="showPrompt" x-cloak class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+      <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+        <h2 class="text-xl font-bold mb-2">✅ Saved Successfully!</h2>
+        <p class="text-gray-600">Your changes have been updated.</p>
+        <button @click="showPrompt=false" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded-lg">OK</button>
+      </div>
+    </div>
+
+    <!-- ✅ Edit Modal -->
+    <div x-show="editModal" x-cloak class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+      <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+        <h2 class="text-xl font-bold mb-4">Edit <span x-text="editType==='video'?'Video':'Article'"></span></h2>
+        <div class="space-y-3">
+          <p class="text-gray-700 font-semibold">File: <span x-text="editData.fileName"></span></p>
+          <textarea x-model="editData.desc" class="w-full border rounded-lg p-2" placeholder="Description"></textarea>
+          <template x-if="editType==='video'">
+            <input type="text" x-model="editData.duration" class="w-full border rounded-lg p-2" placeholder="Duration (e.g. 10:00)">
+          </template>
+        </div>
+        <div class="flex justify-end gap-2 mt-4">
+          <button @click="editModal=false" class="bg-gray-400 text-white px-4 py-2 rounded-lg">Cancel</button>
+          <button @click="saveEdit" class="bg-green-500 text-white px-4 py-2 rounded-lg">Save</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+function trainingResources(){
+  return {
+    tab:'video',
+    showPrompt:false,
+    editModal:false, editType:null, editIndex:null, editData:{},
+
+    // Seed Data
+    videos:[
+      {fileName:"Defensive_Driving.mp4", desc:"Defensive Driving Training", duration:"12:30", date:"2024-05-20"},
+      {fileName:"Waste_Management.mp4", desc:"Waste Management Safety", duration:"08:45", date:"2024-05-25"},
+      {fileName:"Recycling_Basics.mp4", desc:"Recycling Best Practices", duration:"15:10", date:"2024-06-02"}
+    ],
+    articles:[
+      {fileName:"Safety_Procedures.pdf", desc:"Safety Procedures Manual", date:"2024-05-10"},
+      {fileName:"Truck_Guide.docx", desc:"Truck Operation Guide", date:"2024-05-12"},
+      {fileName:"Environment_Guidelines.pdf", desc:"Environmental Guidelines", date:"2024-05-18"}
+    ],
+
+    videoFile:null, videoDesc:"", videoDuration:"",
+    articleFile:null, articleDesc:"",
+
+    addVideo(){
+      if(!this.videoFile){alert("Please select a video file.");return;}
+      this.videos.push({
+        fileName:this.videoFile.name,
+        desc:this.videoDesc,
+        duration:this.videoDuration,
+        date:new Date().toISOString().split('T')[0]
+      });
+      this.videoFile=null; this.videoDesc=""; this.videoDuration="";
+      this.showPrompt=true;
+    },
+    addArticle(){
+      if(!this.articleFile){alert("Please select an article file.");return;}
+      this.articles.push({
+        fileName:this.articleFile.name,
+        desc:this.articleDesc,
+        date:new Date().toISOString().split('T')[0]
+      });
+      this.articleFile=null; this.articleDesc="";
+      this.showPrompt=true;
+    },
+    deleteVideo(i){ this.videos.splice(i,1); this.showPrompt=true; },
+    deleteArticle(i){ this.articles.splice(i,1); this.showPrompt=true; },
+    openEdit(type,index){
+      this.editType=type;
+      this.editIndex=index;
+      this.editData=JSON.parse(JSON.stringify(type==='video'?this.videos[index]:this.articles[index]));
+      this.editModal=true;
+    },
+    saveEdit(){
+      if(this.editType==='video'){
+        this.videos[this.editIndex]=this.editData;
+      }else{
+        this.articles[this.editIndex]=this.editData;
+      }
+      this.editModal=false;
+      this.showPrompt=true;
+    }
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fleet Management</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- FontAwesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    #Container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #mapContainer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 95%;
+      height: 400px;
+    }
+    #reassignModal {
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 p-6">
+
+<h2 class="text-2xl font-bold mb-1">Fleet Management</h2>
+<p class="text-gray-600 mb-6">Monitor and manage waste collection trucks</p>
+
+<!-- Truck Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+  <!-- Truck 1 -->
+  <div class="bg-white rounded-xl shadow p-6 relative">
+    <span class="absolute top-3 right-3 bg-green-100 text-green-600 text-xs px-3 py-1 rounded-full">Active</span>
+    <h3 class="font-bold text-lg">WG-001</h3>
+    <p class="mt-2 driverInfo"><i class="fas fa-user mr-2"></i>John Smith</p>
+    <p class="routeInfo"><i class="fas fa-map-marker-alt mr-2"></i>Downtown Area</p>
+    <p><i class="fas fa-gas-pump mr-2"></i>Fuel: 85%</p>
+    <div class="w-full bg-gray-200 h-2 rounded mt-1">
+      <div class="bg-green-500 h-2 rounded" style="width: 85%"></div>
+    </div>
+    <p class="mt-2"><i class="fas fa-dumpster mr-2"></i>Capacity: 12 Tons</p>
+    <p><i class="fas fa-wrench mr-2"></i>Status: Good</p>
+    <p class="text-xs text-gray-500 mt-2">*Route auto-assigned based on zone & schedule.*</p>
+    <div class="flex gap-2 mt-4 flex-wrap">
+      <button id="viewRoute1" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded"><i class="fas fa-route mr-1"></i>View Route</button>
+      <button id="reassignRoute1" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-2 rounded"><i class="fas fa-exchange-alt mr-1"></i>Reassign Route</button>
+    </div>
+  </div>
+
+  <!-- Truck 2 -->
+  <div class="bg-white rounded-xl shadow p-6 relative">
+    <span class="absolute top-3 right-3 bg-green-100 text-green-600 text-xs px-3 py-1 rounded-full">Active</span>
+    <h3 class="font-bold text-lg">WG-002</h3>
+    <p class="mt-2 driverInfo"><i class="fas fa-user mr-2"></i>Maria Garcia</p>
+    <p class="routeInfo"><i class="fas fa-map-marker-alt mr-2"></i>Residential Zone</p>
+    <p><i class="fas fa-gas-pump mr-2"></i>Fuel: 92%</p>
+    <div class="w-full bg-gray-200 h-2 rounded mt-1">
+      <div class="bg-green-500 h-2 rounded" style="width: 92%"></div>
+    </div>
+    <p class="mt-2"><i class="fas fa-dumpster mr-2"></i>Capacity: 10 Tons</p>
+    <p><i class="fas fa-wrench mr-2"></i>Status: Good</p>
+    <p class="text-xs text-gray-500 mt-2">*Route auto-assigned based on zone & schedule.*</p>
+    <div class="flex gap-2 mt-4 flex-wrap">
+      <button id="viewRoute2" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded"><i class="fas fa-route mr-1"></i>View Route</button>
+      <button id="reassignRoute2" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-2 rounded"><i class="fas fa-exchange-alt mr-1"></i>Reassign Route</button>
+    </div>
+  </div>
+
+  <!-- Truck 3 -->
+  <div class="bg-white rounded-xl shadow p-6 relative">
+    <span class="absolute top-3 right-3 bg-yellow-100 text-yellow-600 text-xs px-3 py-1 rounded-full">Maintenance</span>
+    <h3 class="font-bold text-lg">WG-003</h3>
+    <p class="mt-2 driverInfo"><i class="fas fa-user mr-2"></i>David Wilson</p>
+    <p class="routeInfo"><i class="fas fa-map-marker-alt mr-2"></i>Depot</p>
+    <p><i class="fas fa-gas-pump mr-2"></i>Fuel: 45%</p>
+    <div class="w-full bg-gray-200 h-2 rounded mt-1">
+      <div class="bg-yellow-500 h-2 rounded" style="width: 45%"></div>
+    </div>
+    <p class="mt-2"><i class="fas fa-dumpster mr-2"></i>Capacity: 15 Tons</p>
+    <p><i class="fas fa-wrench mr-2"></i>Status: Scheduled</p>
+    <p class="text-xs text-gray-500 mt-2">*Route auto-assigned based on zone & schedule.*</p>
+    <div class="flex gap-2 mt-4 flex-wrap">
+      <button id="viewRoute3" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded"><i class="fas fa-route mr-1"></i>View Route</button>
+      <button id="reassignRoute3" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-2 rounded"><i class="fas fa-exchange-alt mr-1"></i>Reassign Route</button>
+    </div>
+  </div>
+
+  <!-- Truck 4 -->
+  <div class="bg-white rounded-xl shadow p-6 relative">
+    <span class="absolute top-3 right-3 bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full">Inactive</span>
+    <h3 class="font-bold text-lg">WG-004</h3>
+    <p class="mt-2 driverInfo"><i class="fas fa-user mr-2"></i>Lisa Brown</p>
+    <p class="routeInfo"><i class="fas fa-map-marker-alt mr-2"></i>Industrial Area</p>
+    <p><i class="fas fa-gas-pump mr-2"></i>Fuel: 78%</p>
+    <div class="w-full bg-gray-200 h-2 rounded mt-1">
+      <div class="bg-green-500 h-2 rounded" style="width: 78%"></div>
+    </div>
+    <p class="mt-2"><i class="fas fa-dumpster mr-2"></i>Capacity: 14 Tons</p>
+    <p><i class="fas fa-wrench mr-2"></i>Status: Good</p>
+    <p class="text-xs text-gray-500 mt-2">*Route auto-assigned based on zone & schedule.*</p>
+    <div class="flex gap-2 mt-4 flex-wrap">
+      <button id="viewRoute4" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded"><i class="fas fa-route mr-1"></i>View Route</button>
+      <button id="reassignRoute4" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-2 rounded"><i class="fas fa-exchange-alt mr-1"></i>Reassign Route</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Live Tracking Map -->
+<div id="Container" class="bg-white rounded-xl shadow p-6 mt-6">
+  <h3 class="text-lg font-semibold mb-3">Live Tracking Map</h3>
+  <div id="mapContainer" class="w-full h-96 bg-gray-200 rounded hidden">
+    <div id="map" class="w-full h-full"></div>
+  </div>
+</div>
+
+<!-- Reassign Modal -->
+<div id="reassignModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white p-6 rounded-lg w-96">
+    <h3 class="font-bold mb-4">Reassign Route</h3>
+    <select id="routeSelect" class="border p-2 w-full mb-4">
+      <option value="Downtown Area">Downtown Area</option>
+      <option value="Residential Zone">Residential Zone</option>
+      <option value="Depot">Depot</option>
+      <option value="Industrial Area">Industrial Area</option>
+    </select>
+    <button id="confirmReassign" class="bg-purple-500 text-white px-4 py-2 rounded">Confirm</button>
+  </div>
+</div>
+
+<script>
+let mapInitialized = false;
+let map, truckMarker;
+let selectedTruckId;
+
+// Real coordinates for each route
+const routeCoordinates = {
+  "Downtown Area": { lat: 28.6139, lon: 77.2090 },
+  "Residential Zone": { lat: 19.0760, lon: 72.8777 },
+  "Depot": { lat: 13.0827, lon: 80.2707 },
+  "Industrial Area": { lat: 22.5726, lon: 88.3639 }
+};
+
+// Truck data
+const truckData = {
+  viewRoute1: { lat: 28.6139, lon: 77.2090, label: 'WG-001: John Smith' },
+  viewRoute2: { lat: 19.0760, lon: 72.8777, label: 'WG-002: Maria Garcia' },
+  viewRoute3: { lat: 13.0827, lon: 80.2707, label: 'WG-003: David Wilson' },
+  viewRoute4: { lat: 22.5726, lon: 88.3639, label: 'WG-004: Lisa Brown' }
+};
+
+// Show truck route on map
+function showTruckRoute(lat, lon, label) {
+  document.getElementById('mapContainer').classList.remove('hidden');
+  if (!mapInitialized) {
+    map = L.map('map').setView([lat, lon], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    truckMarker = L.marker([lat, lon]).addTo(map)
+      .bindPopup(label)
+      .openPopup();
+    mapInitialized = true;
+  } else {
+    truckMarker.setLatLng([lat, lon]).bindPopup(label).openPopup();
+    map.setView([lat, lon], 13);
+  }
+}
+
+// View Route Buttons
+Object.keys(truckData).forEach(buttonId => {
+  document.getElementById(buttonId).addEventListener('click', () => {
+    const { lat, lon, label } = truckData[buttonId];
+    showTruckRoute(lat, lon, label);
+  });
+});
+
+// Reassign Route Buttons
+Object.keys(truckData).forEach((key, index) => {
+  document.getElementById(`reassignRoute${index+1}`).addEventListener('click', () => {
+    selectedTruckId = index+1;
+    document.getElementById('reassignModal').classList.remove('hidden');
+  });
+});
+
+// Confirm Reassign
+document.getElementById('confirmReassign').addEventListener('click', () => {
+  const newRoute = document.getElementById('routeSelect').value;
+  const truckCard = document.querySelector(`#reassignRoute${selectedTruckId}`).closest('div.bg-white');
+
+  // Update truck card route
+  const routeParagraph = truckCard.querySelector('.routeInfo');
+  routeParagraph.innerHTML = `<i class="fas fa-map-marker-alt mr-2"></i>${newRoute}`;
+
+  // Update map marker
+  const { lat, lon } = routeCoordinates[newRoute];
+  const driverName = truckCard.querySelector('.driverInfo').innerText.replace(' ', ': ');
+  truckData[`viewRoute${selectedTruckId}`] = { lat, lon, label: driverName };
+  showTruckRoute(lat, lon, driverName);
+
+  // Close modal
+  document.getElementById('reassignModal').classList.add('hidden');
+});
+</script>
+</body>
+</html>

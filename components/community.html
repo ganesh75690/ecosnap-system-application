@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Events</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 p-6">
+
+<h2 class="text-2xl font-bold mb-1">Community</h2>
+<p class="text-gray-600 mb-6">Engage with the community through events and member participation</p>
+
+<div class="bg-white rounded-xl shadow p-6">
+
+  <!-- Add Event Form -->
+  <form id="addEventForm" class="space-y-4 mb-6 bg-gray-50 p-4 rounded-lg border">
+    <div>
+      <label class="block font-semibold">Title</label>
+      <input type="text" id="eventTitle" class="w-full border rounded-lg p-2" placeholder="Enter event title" required>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block font-semibold">Date</label>
+        <input type="date" id="eventDate" class="w-full border rounded-lg p-2" required>
+      </div>
+      <div>
+        <label class="block font-semibold">Time</label>
+        <input type="time" id="eventTime" class="w-full border rounded-lg p-2" required>
+      </div>
+    </div>
+    <div>
+      <label class="block font-semibold">Location</label>
+      <input type="text" id="eventLocation" class="w-full border rounded-lg p-2" placeholder="Enter location" required>
+    </div>
+    <div>
+      <label class="block font-semibold">Preferred Entries (limit)</label>
+      <input type="number" id="eventEntries" class="w-full border rounded-lg p-2" placeholder="e.g. 50" required>
+    </div>
+    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+      Save / Publish
+    </button>
+  </form>
+
+  <!-- Events List Table -->
+  <div class="overflow-x-auto">
+    <h3 class="text-xl font-bold mb-4">Events List</h3>
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-3 font-semibold border">ID</th>
+          <th class="p-3 font-semibold border">Title</th>
+          <th class="p-3 font-semibold border">Date</th>
+          <th class="p-3 font-semibold border">Location</th>
+          <th class="p-3 font-semibold border">Registered Count</th>
+          <th class="p-3 font-semibold border">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="eventsTable" class="divide-y">
+        <tr>
+          <td class="p-3 border">1</td>
+          <td class="p-3 border">Beach Cleanup</td>
+          <td class="p-3 border">10-09-2025</td>
+          <td class="p-3 border">Sunny Beach</td>
+          <td class="p-3 border text-center">35</td>
+          <td class="p-3 border">
+            <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">
+              View Registrations
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="p-3 border">2</td>
+          <td class="p-3 border">Tree Plantation</td>
+          <td class="p-3 border">15-09-2025</td>
+          <td class="p-3 border">City Park</td>
+          <td class="p-3 border text-center">50</td>
+          <td class="p-3 border">
+            <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">
+              View Registrations
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Registrations Modal -->
+<div id="registrationsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-xl p-6 w-11/12 md:w-1/2 max-h-[80vh] overflow-y-auto">
+    <h3 id="modalTitle" class="text-xl font-bold mb-4">Registrations</h3>
+    <table class="w-full text-left border-collapse mb-4">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-2 border font-semibold">#</th>
+          <th class="p-2 border font-semibold">Name</th>
+          <th class="p-2 border font-semibold">Contact</th>
+        </tr>
+      </thead>
+      <tbody id="registrationsTable" class="divide-y"></tbody>
+    </table>
+    <button id="closeModal" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">Close</button>
+  </div>
+</div>
+
+<!-- Success Prompt -->
+<div id="successPrompt" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="bg-white px-6 py-4 rounded-lg shadow-lg text-center">
+    <p class="text-green-600 font-bold text-lg">Published Successfully!</p>
+  </div>
+</div>
+
+<script>
+  const eventsTable = document.getElementById('eventsTable');
+  const addEventForm = document.getElementById('addEventForm');
+  const successPrompt = document.getElementById('successPrompt');
+  const registrationsModal = document.getElementById('registrationsModal');
+  const registrationsTable = document.getElementById('registrationsTable');
+  const closeModal = document.getElementById('closeModal');
+  const modalTitle = document.getElementById('modalTitle');
+
+  // Indian first and last names
+  const firstNames = ["Aarav","Vivaan","Aditya","Sai","Krishna","Ananya","Diya","Isha","Rohan","Sneha","Priya","Rahul","Aisha","Kavya","Ritika"];
+  const lastNames = ["Sharma","Verma","Patel","Gupta","Reddy","Singh","Kumar","Mehta","Joshi","Chopra","Iyer","Nair","Bhat","Desai","Malhotra"];
+
+  function generateUniqueNames(count){
+    const names = [];
+    for(let i=0;i<count;i++){
+      const first = firstNames[Math.floor(Math.random()*firstNames.length)];
+      const last = lastNames[Math.floor(Math.random()*lastNames.length)];
+      names.push(`${first} ${last}`);
+    }
+    return names;
+  }
+
+  function generatePhoneNumbers(count, start=9000000000){
+    const phones = [];
+    for(let i=0;i<count;i++){
+      phones.push(`+91 ${start + i}`);
+    }
+    return phones;
+  }
+
+  let events = [
+    { id: 1, title: 'Beach Cleanup', date:'10-09-2025', location:'Sunny Beach', registered:35 },
+    { id: 2, title: 'Tree Plantation', date:'15-09-2025', location:'City Park', registered:50 }
+  ];
+  let nextId = events.length + 1;
+
+  function attachViewRegistrations(){
+    document.querySelectorAll('#eventsTable button').forEach((btn, index) => {
+      btn.onclick = () => {
+        const event = events[index];
+        registrationsTable.innerHTML = '';
+        modalTitle.textContent = `${event.title} - Registrations`;
+
+        const names = generateUniqueNames(event.registered);
+        const phones = generatePhoneNumbers(event.registered, 9000000000 + index*1000);
+
+        for(let i=0;i<event.registered;i++){
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td class="p-2 border text-center">${i+1}</td>
+            <td class="p-2 border">${names[i]}</td>
+            <td class="p-2 border">${phones[i]}</td>
+          `;
+          registrationsTable.appendChild(row);
+        }
+
+        registrationsModal.classList.remove('hidden');
+        registrationsModal.classList.add('flex');
+      }
+    });
+  }
+
+  attachViewRegistrations();
+
+  closeModal.addEventListener('click', () => {
+    registrationsModal.classList.add('hidden');
+    registrationsModal.classList.remove('flex');
+  });
+
+  addEventForm.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const title = document.getElementById('eventTitle').value;
+    const date = document.getElementById('eventDate').value;
+    const time = document.getElementById('eventTime').value;
+    const location = document.getElementById('eventLocation').value;
+    const entries = parseInt(document.getElementById('eventEntries').value);
+
+    // Add new event to array
+    events.push({ id: nextId, title, date, location, registered: entries });
+
+    // Add row to table
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td class="p-3 border">${nextId}</td>
+      <td class="p-3 border">${title}</td>
+      <td class="p-3 border">${date}</td>
+      <td class="p-3 border">${location}</td>
+      <td class="p-3 border text-center">${entries}</td>
+      <td class="p-3 border">
+        <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">
+          View Registrations
+        </button>
+      </td>
+    `;
+    eventsTable.appendChild(row);
+    nextId++;
+
+    // Reset form
+    addEventForm.reset();
+
+    // Show success prompt
+    successPrompt.classList.remove('hidden');
+    successPrompt.classList.add('flex');
+
+    setTimeout(() => {
+      successPrompt.classList.add('hidden');
+      successPrompt.classList.remove('flex');
+    }, 2000);
+
+    // Reattach View Registrations buttons for new event
+    attachViewRegistrations();
+  });
+</script>
+</body>
+</html>

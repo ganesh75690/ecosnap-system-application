@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports Dashboard</title>
+  
+  <!-- Tailwind CSS -->
+   <link rel="stylesheet" href="components/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Alpine.js -->
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+  <!-- Reports Table -->
+  <div class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="text-2xl font-bold mb-2">All Reports</h2>
+    <p class="text-gray-600 mb-4">Complete list of waste reports with auto-assigned trucks</p>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-gray-100 text-sm uppercase text-gray-600">
+          <tr>
+            <th class="p-3">ID</th>
+            <th class="p-3">Photo</th>
+            <th class="p-3">Location</th>
+            <th class="p-3">Description</th>
+            <th class="p-3">Reporter</th>
+            <th class="p-3">Assigned Truck</th>
+            <th class="p-3">Status</th>
+            <th class="p-3">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Example Row -->
+          <tr>
+            <td class="p-3">R001</td>
+            <td class="p-3"><i class="fas fa-camera text-gray-500"></i></td>
+            <td class="p-3"><i class="fas fa-map-marker-alt text-red-500 mr-1"></i>Downtown</td>
+            <td class="p-3">Overflowing bins near plaza</td>
+            <td class="p-3">Alice</td>
+            <td class="p-3 assigned-truck">Truck A</td>
+            <td class="p-3 status text-blue-600">Assigned</td>
+            <td class="p-3 flex items-center gap-2">
+              <!-- ✅ Done button -->
+              <button onclick="markDone(this)" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs">Done</button>
+              
+              <!-- ⋮ Menu -->
+              <div class="relative" x-data="{ open: false }">
+                <button @click="open = !open" class="px-2 text-gray-600 hover:text-gray-900">
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+                <div x-show="open" @click.away="open = false" 
+                     class="absolute right-0 mt-2 w-32 bg-white border rounded shadow-md z-10">
+                  <button onclick="reassignTruck(this, 'Truck A')" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100">Truck A</button>
+                  <button onclick="reassignTruck(this, 'Truck B')" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100">Truck B</button>
+                  <button onclick="reassignTruck(this, 'Truck C')" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100">Truck C</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Another Example Row -->
+          <tr>
+            <td class="p-3">R002</td>
+            <td class="p-3"><i class="fas fa-camera text-gray-500"></i></td>
+            <td class="p-3"><i class="fas fa-map-marker-alt text-red-500 mr-1"></i>Residential Area</td>
+            <td class="p-3">Scattered waste around bins</td>
+            <td class="p-3">Bob</td>
+            <td class="p-3 assigned-truck">Truck B</td>
+            <td class="p-3 status text-blue-600">Assigned</td>
+            <td class="p-3 flex items-center gap-2">
+              <button onclick="markDone(this)" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs">Done</button>
+              <div class="relative" x-data="{ open: false }">
+                <button @click="open = !open" class="px-2 text-gray-600 hover:text-gray-900">
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+                <div x-show="open" @click.away="open = false" 
+                     class="absolute right-0 mt-2 w-32 bg-white border rounded shadow-md z-10">
+                  <button onclick="reassignTruck(this, 'Truck A')" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100">Truck A</button>
+                  <button onclick="reassignTruck(this, 'Truck B')" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100">Truck B</button>
+                  <button onclick="reassignTruck(this, 'Truck C')" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100">Truck C</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ✅ Scripts -->
+  <script>
+  function markDone(button) {
+    const row = button.closest("tr");
+    const statusCell = row.querySelector(".status");
+    statusCell.textContent = "Completed";
+    statusCell.className = "p-3 status text-green-600";
+  }
+
+  function reassignTruck(button, truckName) {
+    const row = button.closest("tr");
+    const truckCell = row.querySelector(".assigned-truck");
+    truckCell.textContent = truckName;
+
+    const statusCell = row.querySelector(".status");
+    statusCell.textContent = "Reassigned";
+    statusCell.className = "p-3 status text-yellow-600";
+  }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driver Dashboard</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Your custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="min-h-screen flex flex-col bg-gray-100">
+    <!-- Header -->
+    <div class="bg-green-600 text-white p-4 flex justify-between items-center">
+      <h2 class="text-xl font-bold"><i class="fas fa-truck mr-2"></i>Driver Dashboard</h2>
+      
+      <!-- ✅ Back to Login -->
+      <button onclick="goToLogin()" class="bg-white text-green-600 px-3 py-1 rounded-lg hover:bg-gray-200" title="Back to login">
+        <i class="fas fa-sign-out-alt mr-1"></i>Back to Login
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Truck Info -->
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="text-lg font-bold mb-4">Truck Information</h3>
+        <div class="space-y-2 text-gray-700">
+          <p><i class="fas fa-id-card mr-2"></i><span id="driverTruckId">WG-001</span></p>
+          <p><i class="fas fa-user mr-2"></i><span id="driverName">John Smith</span></p>
+          <p><i class="fas fa-map mr-2"></i>Current Route: <span id="driverRoute">Downtown</span></p>
+        </div>
+      </div>
+
+      <!-- Next Stop -->
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="text-lg font-bold mb-4">Next Stop</h3>
+        <p class="text-gray-700 mb-2">Location: <span id="nextStopLocation" title="Next stop location">Main Street Bin #12</span></p>
+        <p class="text-gray-700 mb-4">Notes: <span id="nextStopNotes" title="Next stop notes">Overflowing</span></p>
+        <div class="flex gap-3">
+          <button id="btnCompleteStop" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg" title="Mark stop as completed">
+            <i class="fas fa-check mr-2"></i>Completed
+          </button>
+          <button id="btnSkipStop" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg" title="Skip this stop">
+            <i class="fas fa-times mr-2"></i>Skip
+          </button>
+        </div>
+      </div>
+
+      <!-- Map View -->
+      <div class="bg-white p-6 rounded-xl shadow lg:col-span-1">
+        <h3 class="text-lg font-bold mb-4">Navigation</h3>
+        <div id="driverMap" class="h-64 w-full rounded"></div>
+      </div>
+    </div>
+
+    <!-- Today's Route Stops -->
+    <div class="p-6">
+      <h3 class="text-lg font-bold mb-4">Today's Stops</h3>
+      <div id="driverStops" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Example stops -->
+        <div class="bg-white p-4 rounded-lg shadow">
+          <p class="font-bold">Stop 1</p>
+          <p class="text-gray-600">Central Park Bin #5</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow">
+          <p class="font-bold">Stop 2</p>
+          <p class="text-gray-600">5th Avenue Bin #2</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow">
+          <p class="font-bold">Stop 3</p>
+          <p class="text-gray-600">Library Street Bin #8</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // ✅ Back to Login (works locally and on server)
+    function goToLogin() {
+      let loginPath = "index.html";
+
+      // If the page is in a subfolder, go up one folder
+      if (window.location.pathname.split("/").length > 2) {
+        loginPath = "../index.html";
+      }
+
+      window.location.href = loginPath;
+    }
+
+    // ✅ Initialize map
+    document.addEventListener("DOMContentLoaded", () => {
+      const map = L.map("driverMap").setView([22.9734, 78.6569], 5);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap contributors"
+      }).addTo(map);
+
+      // Example markers
+      L.marker([19.076, 72.8777]).addTo(map).bindPopup("🚚 Truck - Mumbai");
+      L.marker([28.7041, 77.1025]).addTo(map).bindPopup("📍 Stop - Delhi");
+      L.marker([13.0827, 80.2707]).addTo(map).bindPopup("🚛 Truck - Chennai");
+    });
+  </script>
+</body>
+</html>

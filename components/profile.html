@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Profile - Ecosnap</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+  .otp-input:focus { outline: 2px solid #10B981; transition: all 0.2s; }
+  .modal { transition: all 0.3s ease-in-out; opacity: 0; transform: scale(0.8); }
+  .modal.flex { opacity: 1; transform: scale(1); }
+  .resend-disabled { opacity: 0.5; cursor: not-allowed; }
+</style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+  <!-- Main content -->
+   <main class="flex-1 w-full mx-auto py-6 px-6 flex flex-col gap-6">
+
+    <!-- ✅ Profile Header -->
+<div class="bg-gradient-to-r from-green-500 to-blue-500 text-white p-6 rounded-xl shadow-lg flex items-center relative">
+  <div class="flex items-center space-x-6">
+    <!-- Profile Image with Camera -->
+    <div class="relative inline-block">
+      <img id="profileAvatar" 
+           src="https://via.placeholder.com/150" 
+           alt="Profile Picture" 
+           class="w-32 h-32 rounded-full border-4 border-white shadow-lg object-cover">
+
+      <!-- Camera Upload -->
+      <label for="fileInput" 
+             class="absolute bottom-2 right-2 bg-green-600 text-white p-2 rounded-full cursor-pointer shadow-lg hover:bg-green-700 transition">
+        <i class="fas fa-camera"></i>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" class="hidden">
+
+      <!-- Admin Badge -->
+      <span class="absolute top-0 left-0 bg-green-600 text-white px-2 py-1 rounded-lg text-xs font-semibold shadow-lg">
+        Admin
+      </span>
+    </div>
+
+    <!-- Info -->
+    <div>
+      <h1 id="profileName" class="text-3xl font-bold">Abhiram S</h1>
+      <p id="profileRole" class="text-lg">System Administrator at Ecosnap</p>
+     <p id="profileEmpId" class="text-lg">Employee ID: 123456</p>
+      <p id="profileBio" class="text-white/80 mt-1">
+       ROLE :  Responsible for managing pickups, trucks, and reports while ensuring operational efficiency across the ecosystem.
+      </p>
+      <button id="editBtn" 
+              class="mt-3 bg-white text-green-600 px-4 py-2 rounded-lg font-semibold shadow hover:bg-gray-100 transition">
+        <i class="fas fa-edit mr-2"></i>Edit Profile
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Edit Profile Modal -->
+<div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="bg-white p-6 rounded-xl shadow-lg w-96">
+    <h2 class="text-2xl font-bold mb-4">Edit Profile</h2>
+
+    <label class="block mb-2 text-gray-700">Name</label>
+    <input id="editName" type="text" class="w-full p-2 border rounded-lg mb-3" value="Abhiram S">
+
+    <label class="block mb-2 text-gray-700">Employee ID</label>
+    <input id="editEmpId" type="text" class="w-full p-2 border rounded-lg mb-3" value="123456">
+
+    <label class="block mb-2 text-gray-700">Role</label>
+    <input id="editRole" type="text" class="w-full p-2 border rounded-lg mb-3" value="System Administrator at Ecosnap">
+
+    <label class="block mb-2 text-gray-700">Bio</label>
+    <textarea id="editBio" class="w-full p-2 border rounded-lg mb-3">Responsible for managing pickups, trucks, and reports while ensuring operational efficiency across the ecosystem.</textarea>
+
+    <div class="flex justify-end space-x-2">
+      <button id="cancelBtn" class="px-4 py-2 bg-gray-300 rounded-lg">Cancel</button>
+      <button id="saveBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ✅ Profile picture upload
+  const fileInput = document.getElementById('fileInput');
+  const profileAvatar = document.getElementById('profileAvatar');
+
+  fileInput.addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        profileAvatar.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // ✅ Modal logic
+  const editBtn = document.getElementById('editBtn');
+  const editModal = document.getElementById('editModal');
+  const cancelBtn = document.getElementById('cancelBtn');
+  const saveBtn = document.getElementById('saveBtn');
+
+  const profileName = document.getElementById('profileName');
+  const profileEmpId = document.getElementById('profileEmpId');
+  const profileRole = document.getElementById('profileRole');
+  const profileBio = document.getElementById('profileBio');
+
+  const editName = document.getElementById('editName');
+   const editEmpId = document.getElementById('editEmpId');
+  const editRole = document.getElementById('editRole');
+  const editBio = document.getElementById('editBio');
+
+  editBtn.addEventListener('click', () => {
+    editModal.classList.remove('hidden');
+    editModal.classList.add('flex');
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    editModal.classList.add('hidden');
+    editModal.classList.remove('flex');
+  });
+
+  saveBtn.addEventListener('click', () => {
+    profileName.innerText = editName.value;
+    profileRole.innerText = editRole.value;
+    profileBio.innerText = editBio.value;
+
+    editModal.classList.add('hidden');
+    editModal.classList.remove('flex');
+    
+  });
+
+  saveBtn.addEventListener('click', () => {
+    profileName.innerText = editName.value;
+    profileRole.innerText = editRole.value;
+    profileBio.innerText = editBio.value;
+    profileEmpId.innerText = "Employee ID: " + editEmpId.value; // update EMP ID
+    editModal.classList.add('hidden');
+    editModal.classList.remove('flex');
+});
+
+</script>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+
+      <!-- Left Column -->
+      <div class="flex flex-col gap-6 md:col-span-1">
+        <!-- Contact Info -->
+        <div class="bg-white rounded-2xl shadow p-6 flex-1 space-y-4">
+          <h3 class="text-lg font-semibold text-gray-800 mb-2">Contact Info</h3>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-envelope text-green-500 text-xl"></i>
+            <div>
+              <p class="text-gray-500 text-sm">Email</p>
+              <p class="font-medium text-gray-800" id="profileEmail">abhiram@gmail.com</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-phone text-green-500 text-xl"></i>
+            <div>
+              <p class="text-gray-500 text-sm">Phone</p>
+              <p class="font-medium text-gray-800" id="profilePhone">+91 9876543210</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-map-marker-alt text-green-500 text-xl"></i>
+            <div>
+              <p class="text-gray-500 text-sm">Location</p>
+              <p class="font-medium text-gray-800" id="profileLocation">Bangalore, India</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-calendar-alt text-green-500 text-xl"></i>
+            <div>
+              <p class="text-gray-500 text-sm">Joined</p>
+              <p class="font-medium text-gray-800" id="profileJoined">13 September 2025</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-clock text-green-500 text-xl"></i>
+            <div>
+              <p class="text-gray-500 text-sm">Working Hours</p>
+              <p class="font-medium text-gray-800" id="profileHours">9:00 AM - 4:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Stats -->
+        <div class="bg-white rounded-2xl shadow p-6 flex-1 space-y-4">
+          <h3 class="text-lg font-semibold text-gray-800 mb-2">Activity Stats</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center"><p class="text-gray-600 font-medium">Active Pickups</p><p class="font-bold text-gray-800" id="statPickups">24</p></div>
+            <div class="w-full bg-gray-200 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full w-2/3"></div></div>
+            <div class="flex justify-between items-center"><p class="text-gray-600 font-medium">Trucks Managed</p><p class="font-bold text-gray-800" id="statTrucks">12</p></div>
+            <div class="w-full bg-gray-200 rounded-full h-2"><div class="bg-blue-500 h-2 rounded-full w-1/2"></div></div>
+            <div class="flex justify-between items-center"><p class="text-gray-600 font-medium">Pending Reports</p><p class="font-bold text-gray-800" id="statReports">5</p></div>
+            <div class="w-full bg-gray-200 rounded-full h-2"><div class="bg-yellow-400 h-2 rounded-full w-1/4"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="flex flex-col gap-6 md:col-span-2">
+       <!-- Notifications & Alerts Section -->
+<div class="bg-white rounded-2xl shadow p-6 w-full max-w-3xl mx-auto">
+  <div class="flex justify-between items-center mb-4">
+    <h3 class="text-xl font-semibold">Notifications & Alerts</h3>
+    <button id="refreshBtn" class="text-gray-600 hover:text-gray-800">
+      <i class="fas fa-sync-alt" id="refreshIcon"></i>
+    </button>
+  </div>
+  <div id="notificationsList" class="space-y-3 max-h-72 overflow-y-auto">
+    <!-- JS will populate notifications here -->
+  </div>
+</div>
+
+<!-- Notification Detail Modal -->
+<div id="notificationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-xl shadow-lg w-96 p-6 relative">
+    <button onclick="closeNotificationModal()" class="absolute top-3 right-3 text-gray-600 hover:text-gray-800 font-bold">&times;</button>
+    <h3 id="modalTitle" class="text-lg font-semibold mb-2"></h3>
+    <p id="modalMessage" class="text-gray-700 mb-2"></p>
+    <p id="modalSource" class="text-gray-500 text-sm"></p>
+  </div>
+</div>
+
+<script>
+  let notifications = [
+    {id:1, title:"Pickup Delay", message:"Truck #12 delayed due to traffic.", source:"Logistics", read:false},
+    {id:2, title:"Report Pending", message:"5 reports are pending approval.", source:"Reports Module", read:false},
+    {id:3, title:"Truck Maintenance", message:"Truck #5 needs maintenance check.", source:"Fleet Management", read:true},
+  ];
+
+  const notificationsList = document.getElementById('notificationsList');
+  const refreshBtn = document.getElementById('refreshBtn');
+  const refreshIcon = document.getElementById('refreshIcon');
+
+  const notificationModal = document.getElementById('notificationModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalMessage = document.getElementById('modalMessage');
+  const modalSource = document.getElementById('modalSource');
+
+  function renderNotifications() {
+    notificationsList.innerHTML = '';
+    notifications.forEach(n => {
+      const div = document.createElement('div');
+      div.className = `flex justify-between items-start p-3 rounded-lg shadow-inner hover:bg-gray-100 cursor-pointer`;
+      div.innerHTML = `
+        <div>
+          <p class="font-medium ${n.read ? 'text-gray-500 line-through' : 'text-gray-800'}">${n.title}</p>
+          <p class="text-gray-600 line-clamp-2">${n.message}</p>
+        </div>
+        <div class="flex flex-col items-end">
+          <span class="text-blue-500 ${n.read ? '' : 'hidden'}"><i class="fas fa-check-double"></i></span>
+          <button class="text-sm text-gray-400 mt-1 hover:text-gray-600" onclick="toggleRead(${n.id}, event)">${n.read ? 'Mark Unread' : 'Mark Read'}</button>
+        </div>
+      `;
+      div.addEventListener('click', (e)=>{
+        if(e.target.tagName !== 'BUTTON'){ openNotificationModal(n); }
+      });
+      notificationsList.appendChild(div);
+    });
+  }
+
+  function toggleRead(id, event){
+    event.stopPropagation();
+    const n = notifications.find(x=>x.id===id);
+    n.read = !n.read;
+    renderNotifications();
+  }
+
+  function openNotificationModal(n){
+    modalTitle.innerText = n.title;
+    modalMessage.innerText = n.message;
+    modalSource.innerText = "Source: " + n.source;
+    notificationModal.classList.remove('hidden');
+    notificationModal.classList.add('flex');
+    if(!n.read){ n.read = true; renderNotifications(); }
+  }
+
+  function closeNotificationModal(){
+    notificationModal.classList.add('hidden');
+    notificationModal.classList.remove('flex');
+  }
+
+  // Generate random notification for refresh
+  function generateRandomNotification() {
+    const titles = ["System Update", "New Pickup", "Driver Alert", "Maintenance Reminder", "Report Submitted"];
+    const messages = [
+      "A new pickup has been scheduled.",
+      "Truck #7 requires immediate attention.",
+      "Driver John has completed the route.",
+      "System update completed successfully.",
+      "A new report has been submitted for review."
+    ];
+    const sources = ["System", "Logistics", "Fleet Management", "Reports Module"];
+
+    const randomIndex = Math.floor(Math.random() * titles.length);
+    return {
+      id: notifications.length + 1,
+      title: titles[randomIndex],
+      message: messages[randomIndex],
+      source: sources[Math.floor(Math.random() * sources.length)],
+      read: false
+    };
+  }
+
+  refreshBtn.addEventListener('click', ()=>{
+    refreshIcon.classList.add('spin');
+    setTimeout(()=>{
+      const newNotification = generateRandomNotification();
+      notifications.unshift(newNotification); // add to top
+      renderNotifications();
+      refreshIcon.classList.remove('spin');
+    }, 500);
+  });
+
+  renderNotifications();
+</script>
+
+<style>
+  /* Spin animation for refresh */
+  .spin {
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+<!-- Reminders & Calendar Card -->
+<div class="bg-white shadow-md rounded-lg p-6 mt-6 w-full">
+  <h3 class="text-xl font-semibold mb-4">
+    Reminders & Events 📅
+  </h3>
+
+  <!-- Today’s Tasks -->
+  <div class="mb-4">
+    <h4 class="text-lg font-semibold mb-2">Today</h4>
+    <ul id="todayTasks" class="list-disc pl-6 space-y-1 text-gray-700">
+      <li>Fleet Service – Truck #12 (10:00 AM)</li>
+      <li>Admin Meeting – Waste Management Dept. (2:00 PM)</li>
+    </ul>
+  </div>
+
+  <!-- Upcoming Events -->
+  <div>
+    <h4 class="text-lg font-semibold mb-2">Upcoming</h4>
+    <ul id="upcomingEvents" class="list-disc pl-6 space-y-1 text-gray-700">
+      <li>Driver Training Session – 14 Sep, 9:00 AM</li>
+      <li>Monthly Report Submission – 15 Sep, 5:00 PM</li>
+      <li>Fleet Insurance Renewal – 18 Sep, 11:00 AM</li>
+      <li>Quarterly Meeting – 20 Sep, 3:00 PM</li>
+      <li>Fuel Expense Review – 22 Sep, 12:00 PM</li>
+    </ul>
+  </div>
+</div>
+
+ <!-- Recent Activity -->
+        <div class="bg-white rounded-2xl shadow p-6 flex-1">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Activity</h3>
+          <ul class="space-y-3">
+            <li class="flex items-center justify-between p-3 bg-gray-50 rounded-lg shadow-inner hover:bg-gray-100 transition">
+              <span><i class="fas fa-truck mr-2 text-green-500"></i>Created Pickup Report</span>
+              <span class="text-gray-500 text-sm">2 hours ago</span>
+            </li>
+            <li class="flex items-center justify-between p-3 bg-gray-50 rounded-lg shadow-inner hover:bg-gray-100 transition">
+              <span><i class="fas fa-clipboard-list mr-2 text-blue-500"></i>Generated Analytics Report</span>
+              <span class="text-gray-500 text-sm">1 day ago</span>
+            </li>
+            <li class="flex items-center justify-between p-3 bg-gray-50 rounded-lg shadow-inner hover:bg-gray-100 transition">
+              <span><i class="fas fa-user-plus mr-2 text-yellow-500"></i>Added New Driver</span>
+              <span class="text-gray-500 text-sm">3 days ago</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+ 
+
+        <!-- Account & Security -->
+        <div class="bg-white rounded-2xl shadow p-6 flex-1">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">Account & Security</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button onclick="openModal('changePasswordModal')" class="flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 rounded-lg p-4 transition">
+              <i class="fas fa-key text-gray-600 text-lg"></i><span>Change Password</span>
+            </button>
+            <button onclick="openModal('twoFactorModal')" class="flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 rounded-lg p-4 transition">
+              <i class="fas fa-shield-alt text-gray-600 text-lg"></i><span>Two-Factor Authentication</span>
+            </button>
+            <button onclick="openModal('emailVerifyModal')" class="flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 rounded-lg p-4 transition">
+              <i class="fas fa-envelope text-gray-600 text-lg"></i><span>Email Verification</span>
+            </button>
+            <button onclick="openModal('phoneVerifyModal')" class="flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 rounded-lg p-4 transition">
+              <i class="fas fa-phone text-gray-600 text-lg"></i><span>Phone Verification</span>
+            </button>
+          </div>
+        </div>
+
+       
+  <!-- Achievements / Recognition -->
+<div class="bg-white rounded-2xl shadow p-6 flex-1">
+  <h3 class="text-lg font-semibold text-gray-800 mb-4">Achievements & Recognition</h3>
+  <ul class="space-y-3">
+    <li class="flex items-center p-3 bg-gray-50 rounded-lg shadow-inner hover:bg-gray-100 transition">
+      <span class="text-yellow-500 text-xl mr-3">⭐</span>
+      <span class="font-medium text-gray-800">Top Performer of the Month</span>
+    </li>
+    <li class="flex items-center p-3 bg-gray-50 rounded-lg shadow-inner hover:bg-gray-100 transition">
+      <span class="text-green-500 text-xl mr-3">🏆</span>
+      <span class="font-medium text-gray-800">100 Reports Closed Milestone</span>
+    </li>
+    <li class="flex items-center p-3 bg-gray-50 rounded-lg shadow-inner hover:bg-gray-100 transition">
+      <span class="text-blue-500 text-xl mr-3">🎖</span>
+      <span class="font-medium text-gray-800">1 Year with Ecosnap</span>
+    </li>
+  </ul>
+</div>
+
+<div class="bg-white rounded-2xl shadow p-6 flex-1">
+  <h3 class="text-lg font-semibold text-gray-800 mb-4">System Logs</h3>
+  <ul class="space-y-2 text-sm text-gray-700">
+    <li>✅ Password updated – 2 days ago</li>
+    <li>🚛 Assigned Pickup #245 – 3 days ago</li>
+    <li>🛑 Failed login attempt – 1 week ago</li>
+  </ul>
+  <button class="mt-3 text-green-600 font-semibold hover:underline">View All Logs</button>
+</div>
+
+<!-- Profile Email Button -->
+<div class="relative max-w-md mx-auto mt-6">
+  <button id="emailBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+    Send Email
+  </button>
+</div>
+
+<!-- Centered Mailbox Modal -->
+<div id="emailModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-xl shadow-lg w-96 p-6 relative">
+    <!-- Close button -->
+    <button onclick="closeEmailModal()" class="absolute top-3 right-3 text-gray-600 hover:text-gray-800 font-bold">&times;</button>
+
+    <h3 class="text-lg font-semibold mb-4">Compose Email</h3>
+    <form id="composeForm" class="space-y-3">
+      <div>
+        <input type="email" placeholder="To" class="w-full p-2 border rounded-lg" required>
+      </div>
+      <div>
+        <input type="text" placeholder="Subject" class="w-full p-2 border rounded-lg">
+      </div>
+      <div>
+        <textarea placeholder="Write your message..." class="w-full p-2 border rounded-lg" rows="6" required></textarea>
+      </div>
+      <div class="flex justify-end space-x-2 mt-2">
+        <button type="button" onclick="closeEmailModal()" class="px-3 py-1 rounded-lg bg-gray-400 hover:bg-gray-500 text-white">Cancel</button>
+        <button type="submit" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white">Send</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const emailBtn = document.getElementById('emailBtn');
+  const emailModal = document.getElementById('emailModal');
+  const composeForm = document.getElementById('composeForm');
+
+  // Open modal
+  emailBtn.addEventListener('click', () => {
+    emailModal.classList.remove('hidden');
+  });
+
+  // Close modal function
+  function closeEmailModal() {
+    emailModal.classList.add('hidden');
+  }
+
+  // Handle form submission
+  composeForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const to = composeForm.querySelector('input[type="email"]').value;
+    const subject = composeForm.querySelector('input[type="text"]').value;
+    const message = composeForm.querySelector('textarea').value;
+
+    // Simulate sending email
+    alert(`Email sent to ${to}!\nSubject: ${subject}\nMessage: ${message}`);
+
+    composeForm.reset();
+    closeEmailModal();
+  });
+</script>
+
+
+
+  <!-- Footer / Logout -->
+  <footer class="w-full bg-white shadow-inner p-4 flex justify-end">
+    <button id="logoutBtn" class="flex items-center space-x-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Logout</span>
+    </button>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-lg">
+      <h2 class="text-xl font-bold mb-4">Edit Profile</h2>
+      <form id="editProfileForm" class="space-y-3">
+        <input type="text" id="modalName" placeholder="Name" class="w-full border px-3 py-2 rounded-lg">
+        <input type="text" id="modalRole" placeholder="Role" class="w-full border px-3 py-2 rounded-lg">
+        <input type="text" id="modalBio" placeholder="Bio" class="w-full border px-3 py-2 rounded-lg">
+        <input type="email" id="modalEmail" placeholder="Email" class="w-full border px-3 py-2 rounded-lg">
+        <input type="tel" id="modalPhone" placeholder="+91 Phone" class="w-full border px-3 py-2 rounded-lg">
+        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg w-full">Save</button>
+        <button type="button" onclick="closeModal('editProfileModal')" class="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded-lg w-full mt-2">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="changePasswordModal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-lg">
+      <h2 class="text-xl font-bold mb-4">Change Password</h2>
+      <form id="changePasswordForm" class="space-y-3">
+        <input type="password" id="currentPassword" placeholder="Current Password" class="w-full border px-3 py-2 rounded-lg">
+        <input type="password" id="newPassword" placeholder="New Password" class="w-full border px-3 py-2 rounded-lg">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" class="w-full border px-3 py-2 rounded-lg">
+        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg w-full">Change</button>
+        <button type="button" onclick="closeModal('changePasswordModal')" class="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded-lg w-full mt-2">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Two-Factor Authentication Modal -->
+  <div id="twoFactorModal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-lg">
+      <h2 class="text-xl font-bold mb-4">Two-Factor Authentication</h2>
+      <p class="text-gray-600 mb-4">Enable or disable 2FA for your account.</p>
+      <button onclick="showSuccess('2FA Enabled!')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg w-full mb-2">Enable 2FA</button>
+      <button onclick="showSuccess('2FA Disabled!')" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg w-full mb-2">Disable 2FA</button>
+      <button type="button" onclick="closeModal('twoFactorModal')" class="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded-lg w-full">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Email Verification Modal -->
+  <div id="emailVerifyModal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-lg">
+      <h2 class="text-xl font-bold mb-4">Email Verification</h2>
+      <p class="text-gray-600 mb-4">Enter the 6-digit OTP sent to <span id="emailDisplay">johndoe@ecosnap.com</span></p>
+      <div class="flex space-x-2 mb-4">
+        <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+        <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+        <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+        <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+        <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+        <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+      </div>
+      <button onclick="submitOTP('Email OTP Verified!')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg w-full">Verify</button>
+      <button type="button" onclick="closeModal('emailVerifyModal')" class="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded-lg w-full mt-2">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Phone Verification Modal -->
+  <div id="phoneVerifyModal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-lg">
+      <h2 class="text-xl font-bold mb-4">Phone Verification</h2>
+      <p class="text-gray-600 mb-4">Enter your Indian phone number</p>
+      <input type="tel" id="phoneInput" placeholder="+91 9876543210" class="w-full border px-3 py-2 rounded-lg mb-4">
+      <button onclick="sendPhoneOTP()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg w-full">Send OTP</button>
+      <div id="phoneOTPSection" class="hidden mt-4">
+        <p class="text-gray-600 mb-2">Enter the 6-digit OTP sent to your phone</p>
+        <div class="flex space-x-2 mb-4">
+          <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+          <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+          <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+          <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+          <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+          <input maxlength="1" class="otp-input w-10 h-12 border text-center rounded-lg" type="text">
+        </div>
+        <button onclick="submitOTP('Phone OTP Verified!')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg w-full">Verify</button>
+      </div>
+      <button type="button" onclick="closeModal('phoneVerifyModal')" class="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded-lg w-full mt-2">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 shadow-lg text-center max-w-sm w-full">
+      <i class="fas fa-check-circle text-green-500 text-5xl mb-3"></i>
+      <p id="successMessage" class="text-lg font-semibold text-gray-800"></p>
+      <button onclick="closeModal('successModal')" class="mt-4 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg">OK</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      window.top.location.href = '../index.html';
+    });
+
+    function openModal(id){ document.getElementById(id).classList.remove('hidden'); document.getElementById(id).classList.add('flex'); }
+    function closeModal(id){ document.getElementById(id).classList.add('hidden'); document.getElementById(id).classList.remove('flex'); }
+    function showSuccess(msg){ document.getElementById('successMessage').innerText=msg; openModal('successModal'); }
+
+    function submitOTP(msg){ showSuccess(msg); closeModal('emailVerifyModal'); closeModal('phoneVerifyModal'); }
+
+    function sendPhoneOTP(){
+      const phone = document.getElementById('phoneInput').value;
+      if(!phone.match(/^\+91\s?\d{10}$/)){ alert('Enter valid Indian phone number'); return; }
+      document.getElementById('phoneOTPSection').classList.remove('hidden');
+      showSuccess('OTP sent to ' + phone);
+    }
+
+    document.querySelectorAll('.otp-input').forEach((input, idx, arr) => {
+      input.addEventListener('input', e => { if(input.value.length===1 && idx<arr.length-1) arr[idx+1].focus(); });
+    });
+
+    document.getElementById('editProfileForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      document.getElementById('profileName').innerText = document.getElementById('modalName').value;
+      document.getElementById('profileRole').innerText = document.getElementById('modalRole').value;
+      document.getElementById('profileBio').innerText = document.getElementById('modalBio').value;
+      document.getElementById('profileEmail').innerText = document.getElementById('modalEmail').value;
+      document.getElementById('profilePhone').innerText = document.getElementById('modalPhone').value;
+      closeModal('editProfileModal');
+      showSuccess('Profile updated successfully!');
+    });
+  </script>
+</body>
+</html>

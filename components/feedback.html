@@ -1,0 +1,178 @@
+<h2 class="text-2xl font-bold mb-1">Feedback & Complaints</h2>
+<p class="text-gray-600 mb-6">Track and respond to user complaints efficiently</p>
+
+<!-- Tailwind & FontAwesome -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+
+<div class="bg-white rounded-xl shadow p-6">
+  <!-- ===== Tabs ===== -->
+  <div class="mb-4 border-b border-gray-200">
+    <ul class="flex space-x-4 text-sm font-medium" id="complaintTabs">
+      <li>
+        <button onclick="switchComplaintTab('service', event)" class="tab-btn px-4 py-2 border-b-2 border-transparent hover:border-blue-500">Service Issues</button>
+      </li>
+      <li>
+        <button onclick="switchComplaintTab('staff', event)" class="tab-btn px-4 py-2 border-b-2 border-transparent hover:border-blue-500">Staff Complaints</button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ===== Service Issues Table ===== -->
+  <div id="serviceTab" class="complaint-tab">
+    <h3 class="text-lg font-semibold mb-3">Service Issues</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="p-3 border">User</th>
+            <th class="p-3 border">Issue</th>
+            <th class="p-3 border">Date</th>
+            <th class="p-3 border">Status</th>
+            <th class="p-3 border">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-3 border">Alice Johnson</td>
+            <td class="p-3 border">Delayed waste pickup</td>
+            <td class="p-3 border">2025-09-05</td>
+            <td class="p-3 border text-yellow-600">Pending</td>
+            <td class="p-3 border flex gap-2">
+              <button class="respond-btn bg-blue-500 text-white px-3 py-1 rounded text-sm">Respond</button>
+              <button class="resolve-btn bg-green-500 text-white px-3 py-1 rounded text-sm">Resolve</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="p-3 border">Robert Lee</td>
+            <td class="p-3 border">Missed recycling collection</td>
+            <td class="p-3 border">2025-09-06</td>
+            <td class="p-3 border text-green-600">Resolved</td>
+            <td class="p-3 border flex gap-2">
+              <button class="respond-btn bg-blue-500 text-white px-3 py-1 rounded text-sm">Respond</button>
+              <button class="resolve-btn bg-green-500 text-white px-3 py-1 rounded text-sm">Resolve</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== Staff Complaints Table ===== -->
+  <div id="staffTab" class="complaint-tab hidden">
+    <h3 class="text-lg font-semibold mb-3">Staff Complaints</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="p-3 border">User</th>
+            <th class="p-3 border">Complaint</th>
+            <th class="p-3 border">Date</th>
+            <th class="p-3 border">Status</th>
+            <th class="p-3 border">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-3 border">Sophia Davis</td>
+            <td class="p-3 border">Rude behavior by staff</td>
+            <td class="p-3 border">2025-09-07</td>
+            <td class="p-3 border text-yellow-600">Pending</td>
+            <td class="p-3 border flex gap-2">
+              <button class="respond-btn bg-blue-500 text-white px-3 py-1 rounded text-sm">Respond</button>
+              <button class="resolve-btn bg-green-500 text-white px-3 py-1 rounded text-sm">Resolve</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="p-3 border">Liam Smith</td>
+            <td class="p-3 border">Staff not wearing uniform</td>
+            <td class="p-3 border">2025-09-08</td>
+            <td class="p-3 border text-green-600">Resolved</td>
+            <td class="p-3 border flex gap-2">
+              <button class="respond-btn bg-blue-500 text-white px-3 py-1 rounded text-sm">Respond</button>
+              <button class="resolve-btn bg-green-500 text-white px-3 py-1 rounded text-sm">Resolve</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Respond Modal ===== -->
+<div id="respondModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+  <div class="bg-white p-6 rounded-xl w-96 relative">
+    <h3 class="text-lg font-bold mb-4">Respond to Complaint</h3>
+    <textarea id="responseText" class="w-full border rounded p-2 mb-4" rows="4" placeholder="Write your response here"></textarea>
+    <div class="flex justify-end gap-2">
+      <button onclick="closeModal()" class="bg-gray-300 px-4 py-2 rounded">Cancel</button>
+      <button onclick="submitResponse()" class="bg-blue-500 text-white px-4 py-2 rounded">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Centered Success Message ===== -->
+<div id="successMsg" class="fixed inset-0 flex items-center justify-center hidden z-50">
+  <div class="bg-green-500 text-white px-6 py-4 rounded-xl shadow-lg text-center">
+    Response sent successfully!
+  </div>
+</div>
+
+<script>
+  // ===== Tab Switching =====
+  function switchComplaintTab(tab, event) {
+    document.querySelectorAll(".complaint-tab").forEach(el => el.classList.add("hidden"));
+    document.getElementById(tab + "Tab").classList.remove("hidden");
+
+    document.querySelectorAll("#complaintTabs .tab-btn").forEach(btn => btn.classList.remove("border-blue-500", "text-blue-600"));
+    event.target.classList.add("border-blue-500", "text-blue-600");
+  }
+
+  // ===== Respond / Resolve Logic =====
+  let currentRow;
+
+  // Respond button
+  document.querySelectorAll(".respond-btn").forEach(btn => {
+    btn.addEventListener("click", function() {
+      currentRow = this.closest('tr');
+      document.getElementById('respondModal').classList.remove('hidden');
+    });
+  });
+
+  function closeModal() {
+    document.getElementById('respondModal').classList.add('hidden');
+    document.getElementById('responseText').value = '';
+  }
+
+  function submitResponse() {
+    const response = document.getElementById('responseText').value.trim();
+    if(!response) {
+      alert('Please write a response.');
+      return;
+    }
+    // Update row status
+    const statusCell = currentRow.querySelector('td:nth-child(4)');
+    statusCell.textContent = 'Responded';
+    statusCell.classList.remove('text-yellow-600');
+    statusCell.classList.add('text-blue-600');
+
+    closeModal();
+
+    // Show success message at center
+    const msg = document.getElementById('successMsg');
+    msg.classList.remove('hidden');
+    setTimeout(() => { msg.classList.add('hidden'); }, 2000);
+  }
+
+  // Resolve button
+  document.querySelectorAll(".resolve-btn").forEach(btn => {
+    btn.addEventListener("click", function() {
+      const row = this.closest('tr');
+      const statusCell = row.querySelector('td:nth-child(4)');
+      statusCell.textContent = 'Resolved';
+      statusCell.classList.remove('text-yellow-600', 'text-blue-600');
+      statusCell.classList.add('text-green-600');
+    });
+  });
+</script>

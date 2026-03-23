@@ -1,0 +1,69 @@
+<!-- Assign Work Modal -->
+<div id="assignModal" class="modal">
+  <div class="bg-white p-6 rounded-xl w-[32rem] max-w-[95vw]">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-bold">Assign Reports to Truck</h3>
+        <!-- Tailwind -->
+         <link rel="stylesheet" href="components/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Your custom CSS -->
+  <link rel="stylesheet" href="components/styles.css">
+      
+      <!-- Accessible close button -->
+      <button onclick="closeModal('assignModal')" class="text-gray-500 hover:text-gray-700" title="Close assign modal">
+        <i class="fas fa-times"></i>
+        <span class="sr-only">Close</span>
+      </button>
+    </div>
+    <p class="mb-4">Selected reports: <span id="selectedCount">0</span></p>
+    <label for="truckSelect" class="sr-only">Select truck</label>
+    <select id="truckSelect" class="w-full border rounded-lg px-3 py-2 mb-4" title="Select truck">
+      <option value="">Select Truck</option>
+      <option value="WG-001">WG-001 — John Smith</option>
+      <option value="WG-002">WG-002 — Maria Garcia</option>
+      <option value="WG-003">WG-003 — Ali Khan</option>
+    </select>
+    <div class="flex justify-end gap-2">
+      <button onclick="closeModal('assignModal')" class="bg-gray-200 px-4 py-2 rounded-lg" title="Cancel assignment">Cancel</button>
+      <button onclick="assignWork()" class="bg-green-500 text-white px-4 py-2 rounded-lg" title="Confirm assignment">Assign</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Event Modal -->
+<div id="addEventModal" class="modal">
+  <div class="bg-white p-6 rounded-xl w-[28rem] max-w-[95vw]">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-bold">Add New Event</h3>
+      <!-- Accessible close button -->
+      <button onclick="closeModal('addEventModal')" class="text-gray-500 hover:text-gray-700" title="Close add event modal">
+        <i class="fas fa-times"></i>
+        <span class="sr-only">Close</span>
+      </button>
+    </div>
+    <form id="addEventForm" class="space-y-4">
+      <label for="eventName" class="sr-only">Event Name</label>
+      <input id="eventName" type="text" placeholder="Event Name" class="w-full border rounded-lg px-3 py-2"
+             required title="Event name">
+
+      <label for="eventDateTime" class="sr-only">Event Date & Time</label>
+      <input id="eventDateTime" type="datetime-local" class="w-full border rounded-lg px-3 py-2"
+             required title="Event date and time">
+
+      <label for="eventLocation" class="sr-only">Event Location</label>
+      <input id="eventLocation" type="text" placeholder="Location" class="w-full border rounded-lg px-3 py-2"
+             required title="Event location">
+
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('addEventModal')" class="bg-gray-200 px-4 py-2 rounded-lg" title="Cancel event">Cancel</button>
+        <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded-lg" title="Add event">Add</button>
+      </div>
+    </form>
+    
+  </div>
+  
+</div>
